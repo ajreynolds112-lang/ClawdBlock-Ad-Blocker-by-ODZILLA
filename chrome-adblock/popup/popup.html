@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=400">
+  <title>ClawBlock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <span class="logo-icon">🛡️</span>
+        <h1>ClawBlock</h1>
+      </div>
+      <div class="header-controls">
+        <select id="filterMode" class="mode-select">
+          <option value="relaxed">Relaxed</option>
+          <option value="standard" selected>Standard</option>
+          <option value="aggressive">Aggressive</option>
+        </select>
+        <label class="switch">
+          <input type="checkbox" id="toggleEnabled" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="requests">Requests</button>
+      <button class="tab" data-tab="rules">My Rules</button>
+      <button class="tab" data-tab="vpn">🔒 VPN</button>
+    </nav>
+
+    <!-- Overview Tab -->
+    <section id="tab-overview" class="tab-content active">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number" id="blockedCount">0</div>
+          <div class="stat-label">Blocked</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number stat-secondary" id="customRulesCount">0</div>
+          <div class="stat-label">Custom Rules</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="toggleSite" class="btn btn-secondary">
+          <span id="siteStatus">Disable for this site</span>
+        </button>
+        <button id="resetCount" class="btn btn-ghost">Reset Counter</button>
+      </div>
+
+      <!-- Quick Add -->
+      <div class="quick-add">
+        <div class="section-title">Quick Block Domain</div>
+        <div class="input-row">
+          <input type="text" id="quickBlockInput" placeholder="e.g. ads.example.com" class="input">
+          <button id="quickBlockBtn" class="btn btn-primary btn-sm">Block</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requests Tab -->
+    <section id="tab-requests" class="tab-content">
+      <div class="requests-header">
+        <div class="requests-summary">
+          <span class="req-blocked" id="tabBlocked">0 blocked</span>
+          <span class="req-sep">·</span>
+          <span class="req-allowed" id="tabAllowed">0 allowed</span>
+        </div>
+        <button id="refreshRequests" class="btn btn-ghost btn-xs">↻ Refresh</button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="domainSearch" placeholder="Filter domains..." class="input input-sm">
+        <select id="requestFilter" class="select-sm">
+          <option value="all">All</option>
+          <option value="blocked">Blocked</option>
+          <option value="allowed">Allowed</option>
+          <option value="third-party">3rd Party</option>
+        </select>
+      </div>
+
+      <div id="requestList" class="request-list">
+        <div class="empty-state">Loading requests...</div>
+      </div>
+    </section>
+
+    <!-- Rules Tab -->
+    <section id="tab-rules" class="tab-content">
+      <div class="rules-header">
+        <div class="section-title">Custom Filters</div>
+        <div class="rules-actions">
+          <button id="importRules" class="btn btn-ghost btn-xs">Import</button>
+          <button id="exportRules" class="btn btn-ghost btn-xs">Export</button>
+        </div>
+      </div>
+
+      <!-- Add Rule Form -->
+      <div class="add-rule-form">
+        <div class="input-row">
+          <input type="text" id="ruleInput" placeholder="Domain or URL pattern" class="input">
+          <select id="ruleAction" class="select-sm">
+            <option value="block">Block</option>
+            <option value="allow">Allow</option>
+          </select>
+        </div>
+        <div class="input-row">
+          <input type="text" id="ruleLabel" placeholder="Label (optional)" class="input">
+          <button id="addRuleBtn" class="btn btn-primary btn-sm">Add</button>
+        </div>
+      </div>
+
+      <div id="rulesList" class="rules-list">
+        <div class="empty-state">No custom rules yet</div>
+      </div>
+
+      <button id="clearAllRules" class="btn btn-ghost btn-xs danger" style="margin-top:8px">Clear All Rules</button>
+
+      <!-- Hidden file input for import -->
+      <input type="file" id="importFile" accept=".json" style="display:none">
+    </section>
+
+    <!-- VPN / Privacy Shield Tab -->
+    <section id="tab-vpn" class="tab-content">
+      <!-- Shield Toggle -->
+      <div class="vpn-header">
+        <div class="vpn-status">
+          <span class="vpn-icon" id="vpnIcon">🛡️</span>
+          <div>
+            <div class="vpn-title" id="vpnTitle">Privacy Shield</div>
+            <div class="vpn-subtitle" id="vpnSubtitle">Off</div>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="vpnToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="vpn-modes">
+        <button class="vpn-mode active" data-mode="shield">
+          <span class="vpn-mode-icon">��️</span>
+          <span class="vpn-mode-label">Shield</span>
+          <span class="vpn-mode-desc">Headers + tracking</span>
+        </button>
+        <button class="vpn-mode" data-mode="proxy">
+          <span class="vpn-mode-icon">🌐</span>
+          <span class="vpn-mode-label">Proxy</span>
+          <span class="vpn-mode-desc">Route via server</span>
+        </button>
+        <button class="vpn-mode" data-mode="custom">
+          <span class="vpn-mode-icon">⚙️</span>
+          <span class="vpn-mode-label">Custom</span>
+          <span class="vpn-mode-desc">Your own proxy</span>
+        </button>
+      </div>
+
+      <!-- Proxy Location (for proxy mode) -->
+      <div id="proxyLocations" class="proxy-locations" style="display:none">
+        <div class="section-title">Server Location</div>
+        <div class="proxy-grid" id="proxyGrid"></div>
+      </div>
+
+      <!-- Custom Proxy (for custom mode) -->
+      <div id="customProxyForm" class="custom-proxy" style="display:none">
+        <div class="section-title">Custom Proxy</div>
+        <div class="input-row">
+          <select id="proxyType" class="select-sm">
+            <option value="socks5">SOCKS5</option>
+            <option value="socks4">SOCKS4</option>
+            <option value="http">HTTP</option>
+            <option value="https">HTTPS</option>
+          </select>
+          <input type="text" id="proxyHost" placeholder="host" class="input input-sm">
+          <input type="number" id="proxyPort" placeholder="port" class="input input-sm" style="width:70px">
+        </div>
+        <button id="applyCustomProxy" class="btn btn-primary btn-sm" style="margin-top:6px;width:100%">Apply</button>
+      </div>
+
+      <!-- Privacy Features -->
+      <div class="vpn-features">
+        <div class="section-title">Privacy Features</div>
+        <div class="feature-row">
+          <div class="feature-info">
+            <div class="feature-name">Spoof Headers</div>
+            <div class="feature-desc">Remove tracking headers, add DNT & GPC</div>
+          </div>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="feat-spoofHeaders" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="feature-row">
+          <div class="feature-info">
+            <div class="feature-name">Block WebRTC Leaks</div>
+            <div class="feature-desc">Prevent IP leak through WebRTC</div>
+          </div>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="feat-blockWebRTC" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="feature-row">
+          <div class="feature-info">
+            <div class="feature-name">Block Tracking Code</div>
+            <div class="feature-desc">Kill analytics & fingerprinting scripts</div>
+          </div>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="feat-blockTracking" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="feature-row">
+          <div class="feature-info">
+            <div class="feature-name">Strip 3P Cookies</div>
+            <div class="feature-desc">Remove cookies from third-party domains</div>
+          </div>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="feat-blockThirdPartyCookies" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="feature-row">
+          <div class="feature-info">
+            <div class="feature-name">Strip Referer (3P)</div>
+            <div class="feature-desc">Don't tell sites where you came from</div>
+          </div>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="feat-stripReferer" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="vpn-note">
+        🛡️ Shield mode works instantly — no external server needed.<br>
+        🌐 Proxy mode requires a SOCKS5/HTTP proxy server to route traffic.<br>
+        <a href="#" id="proxyHelp" class="vpn-link">How to set up a free proxy →</a>
+      </div>
+    </section>
+
+    <footer>
+      <span class="version">v1.1.0</span>
+      <span class="divider">·</span>
+      <span class="credit">Built with 🐾</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

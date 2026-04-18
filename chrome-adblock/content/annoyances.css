@@ -1,0 +1,546 @@
+/* ClawBlock - Annoyance & Site-Specific Cosmetic Filters v2 */
+/* Expanded: newsletters, floating videos, modals, chat, paywalls, login nags */
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   NEWSLETTER POPUPS & EMAIL CAPTURE — every known pattern
+   ══════════════════════════════════════════════════════════════════════════════ */
+.PicoSignal,
+.newsletter-popup,
+.subscribe-popup,
+.email-signup-overlay,
+.signup-cta,
+[class*="newsletter-cta"],
+[class*="newsletter-popup"],
+[class*="newsletter-modal"],
+[class*="newsletter-overlay"],
+[class*="newsletter-signup"],
+[class*="newsletter-form"],
+[class*="newsletter-banner"],
+[class*="newsletter-bar"],
+[class*="newsletter-box"],
+[class*="newsletter-slide"],
+[class*="newsletter-flyout"],
+[class*="newsletter-float"],
+[class*="newsletter-prompt"],
+[class*="newsletter-widget"],
+[class*="newsletter_popup"],
+[class*="newsletter_modal"],
+[class*="subscribe-widget"],
+[class*="subscribe-popup"],
+[class*="subscribe-modal"],
+[class*="subscribe-overlay"],
+[class*="subscribe-banner"],
+[class*="subscribe-bar"],
+[class*="subscribe-slide"],
+[class*="subscribe-prompt"],
+[class*="subscribe-form-popup"],
+[class*="subscribe-flyout"],
+[class*="subscription-popup"],
+[class*="subscription-modal"],
+[class*="subscription-overlay"],
+[class*="subscription-banner"],
+[class*="email-capture"],
+[class*="email-popup"],
+[class*="email-modal"],
+[class*="email-overlay"],
+[class*="email-signup"],
+[class*="email-subscribe"],
+[class*="email-collection"],
+[class*="email-gate"],
+[class*="email_popup"],
+[class*="signup-modal"],
+[class*="signup-popup"],
+[class*="signup-overlay"],
+[class*="signup-banner"],
+[class*="signup-prompt"],
+[class*="sign-up-modal"],
+[class*="sign-up-popup"],
+[id*="newsletter-popup"],
+[id*="newsletter-modal"],
+[id*="newsletter_popup"],
+[id*="newsletter_modal"],
+[id*="subscribe-popup"],
+[id*="subscribe-modal"],
+[id*="email-popup"],
+[id*="email-modal"],
+[id*="signup-popup"],
+[id*="signup-modal"],
+[id*="mc_embed_signup"],
+[id*="mailchimp-popup"],
+[data-popup-type="newsletter"],
+[data-modal-type="newsletter"],
+[data-testid="newsletter-modal"],
+[data-testid="email-capture"],
+.mc-modal,
+.mc-banner,
+.mc-closeModal,
+.optinmonster-campaign,
+[id^="om-"],
+.sumo-overlay,
+[id*="sumo"],
+.hustle-modal-overlay,
+.hustle-popup,
+.mailmunch-popup,
+[class*="mailmunch"],
+.bloom_popup,
+[class*="bloom_popup"],
+.elegantthemes_popup,
+.icegram,
+[class*="icegram"],
+[class*="privy-popup"],
+[id*="privy-popup"],
+.wisepops-wrapper,
+[class*="wisepops"],
+[class*="justuno"],
+[class*="klaviyo-popup"],
+[class*="klaviyo-form"],
+[data-testid*="klaviyo"],
+[class*="drip-popup"],
+[class*="convertflow"],
+[class*="sleeknote"],
+[id*="sleeknote"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   FLOATING / AUTOPLAY VIDEOS — sticky players, corner players, overlays
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="floating-video"],
+[class*="floating-player"],
+[class*="floating_video"],
+[class*="floating_player"],
+[class*="float-video"],
+[class*="sticky-video"],
+[class*="sticky-player"],
+[class*="sticky_video"],
+[class*="sticky_player"],
+[class*="corner-video"],
+[class*="corner-player"],
+[class*="pip-video"],
+[class*="pip-player"],
+[class*="video-float"],
+[class*="video-sticky"],
+[class*="video-corner"],
+[class*="video-pip"],
+[class*="video-overlay"],
+[class*="video-popup"],
+[class*="video-modal"],
+[class*="video-flyout"],
+[class*="fixed-video"],
+[class*="fixed-player"],
+[class*="autoplay-video"],
+[class*="jw-float"],
+[class*="jw-flag-floating"],
+[class*="jwplayer-float"],
+[class*="connatix-float"],
+[class*="primis-float"],
+[class*="ex-co-float"],
+[id*="floating-video"],
+[id*="floating-player"],
+[id*="sticky-video"],
+[id*="sticky-player"],
+[id*="corner-video"],
+[id*="pip-player"],
+[id*="video-float"],
+[data-floating="true"],
+[data-sticky-video],
+[data-float-player],
+.is-floating-player,
+.is-sticky-player,
+.powa-sticky,
+.vidible-sticky,
+.anyclip-floating,
+[class*="anyclip"],
+.primis-container,
+[class*="primis-"],
+[id*="primis_"],
+.connatix-container,
+[class*="connatix-"],
+[id*="connatix_"],
+.ex-co-player,
+[class*="exco-"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   COOKIE CONSENT — expanded
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="cookie-consent"],
+[class*="cookie-banner"],
+[class*="cookie-notice"],
+[class*="cookie-bar"],
+[class*="cookie-popup"],
+[class*="cookie-modal"],
+[class*="cookie-overlay"],
+[class*="cookie-wall"],
+[class*="cookie-alert"],
+[class*="cookie-message"],
+[class*="cookie_consent"],
+[class*="cookie_banner"],
+[class*="cookie_notice"],
+[id*="cookie-notice"],
+[id*="cookie-consent"],
+[id*="cookie-banner"],
+[id*="cookie-bar"],
+[id*="cookie-popup"],
+[id*="cookie_notice"],
+[id*="cookie_consent"],
+[id*="cookie_banner"],
+[class*="consent-banner"],
+[class*="consent-bar"],
+[class*="consent-popup"],
+[class*="consent-modal"],
+[class*="consent-overlay"],
+[class*="consent-wall"],
+[class*="consent-notice"],
+[id*="consent-banner"],
+[id*="consent-bar"],
+[id*="consent-popup"],
+[class*="gdpr-banner"],
+[class*="gdpr-bar"],
+[class*="gdpr-popup"],
+[class*="gdpr-modal"],
+[class*="gdpr-overlay"],
+[class*="gdpr-notice"],
+[id*="gdpr-banner"],
+[id*="gdpr-notice"],
+[class*="privacy-banner"],
+[class*="privacy-bar"],
+[class*="privacy-notice"],
+[class*="privacy-popup"],
+[id*="privacy-banner"],
+[id*="privacy-notice"],
+.cc-banner,
+.cc-window,
+.cc-dialog,
+.cc-modal,
+#CybotCookiebotDialog,
+#CybotCookiebotDialogOverlay,
+[id*="CookiebotDialog"],
+#onetrust-consent-sdk,
+#onetrust-banner-sdk,
+[class*="onetrust"],
+[id*="onetrust"],
+.truste-consent-bar,
+[id*="truste-consent"],
+[class*="osano-cm"],
+[id*="osano-cm"],
+[class*="iubenda-cs"],
+[id*="iubenda-cs"],
+[class*="termly-consent"],
+[id*="termly-consent"],
+[class*="cookieyes"],
+[id*="cookieyes"],
+[class*="cky-consent"],
+[id*="cky-consent"],
+[class*="complianz"],
+[id*="cmplz"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   CHAT WIDGETS
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="tawk-widget"],
+[id*="tawk-widget"],
+[id*="tawk-"],
+.intercom-lightweight-app,
+.intercom-app,
+[id*="intercom-container"],
+[id*="intercom-frame"],
+[class*="drift-widget"],
+[id*="drift-widget"],
+[id*="drift-frame"],
+.fb-customerchat,
+[class*="fb-customerchat"],
+[class*="crisp-client"],
+[id*="crisp-chatbox"],
+[class*="livechat-widget"],
+[class*="livechat-"],
+[id*="livechat-"],
+[class*="zendesk-widget"],
+[id*="launcher"],
+[class*="helpshift"],
+[id*="helpshift"],
+[class*="freshchat"],
+[id*="freshchat"],
+[class*="hubspot-messages"],
+[id*="hubspot-messages"],
+[class*="olark-"],
+[id*="olark-"],
+[class*="gorgias-chat"],
+[id*="gorgias-chat"],
+[class*="tidio-chat"],
+[id*="tidio-chat"],
+[class*="smartsupp-widget"],
+[id*="smartsupp-widget"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   SOCIAL SHARE BARS
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="share-bar"],
+[class*="social-share-bar"],
+[class*="sharing-buttons"],
+.sd-sharing-enabled.sharedaddy,
+[class*="social-links-footer"],
+[class*="floating-social"],
+[class*="sticky-social"],
+[class*="share-buttons-fixed"],
+[class*="share-floating"],
+[class*="social-float"],
+[class*="addtoany_share"],
+[class*="a2a_floating"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   RELATED ARTICLES / RECIRCULATION
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="related-articles"],
+[class*="related-stories"],
+[class*="related-posts"],
+[class*="recirculation"],
+[class*="recirc-module"],
+[class*="read-next"],
+[class*="more-stories"],
+[class*="recommended-posts"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   GENERAL MODALS / OVERLAYS / POPUPS — catch-all
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="modal-overlay"][class*="newsletter"],
+[class*="modal-overlay"][class*="subscribe"],
+[class*="modal-overlay"][class*="signup"],
+[class*="popup-overlay"][class*="newsletter"],
+[class*="popup-overlay"][class*="subscribe"],
+[class*="popup-overlay"][class*="promo"],
+[class*="exit-intent"],
+[class*="exit_intent"],
+[class*="exitintent"],
+[id*="exit-intent"],
+[id*="exit_intent"],
+[class*="welcome-popup"],
+[class*="welcome-modal"],
+[class*="welcome-mat"],
+[class*="welcome_popup"],
+[class*="first-visit"],
+[class*="first_visit"],
+[class*="spin-wheel"],
+[class*="spin-to-win"],
+[class*="wheel-popup"],
+[class*="discount-popup"],
+[class*="discount-modal"],
+[class*="promo-popup"],
+[class*="promo-modal"],
+[class*="promo-overlay"],
+[class*="promo-banner-popup"],
+[class*="offer-popup"],
+[class*="offer-modal"],
+[class*="coupon-popup"],
+[class*="coupon-modal"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   APP INSTALL / DOWNLOAD BANNERS
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="app-banner"],
+[class*="smart-banner"],
+[class*="app-download"],
+[class*="app-install"],
+[class*="app-promo"],
+[class*="get-app"],
+[class*="download-app"],
+[id*="branch-banner"],
+[id*="smartbanner"],
+[class*="download-cta"],
+.download-cta,
+[class*="open-in-app"],
+[class*="open_in_app"],
+[class*="use-app"],
+[data-testid="app-download"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   ANTI-ADBLOCK NOTICES
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="adblock-notice"],
+[class*="adblock-message"],
+[class*="adblocker-notice"],
+[class*="adblocker-message"],
+[class*="adblocker-warning"],
+[class*="adblock-warning"],
+[class*="adblock-overlay"],
+[class*="adblock-modal"],
+[class*="adblock-wall"],
+[class*="ad-blocker-notice"],
+[class*="ad-blocker-message"],
+[id*="adblock-notice"],
+[id*="adblock-message"],
+[id*="adblocker"],
+[class*="disable-adblock"],
+[class*="turn-off-adblock"],
+[class*="whitelist-us"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   PAYWALLS (soft)
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="paywall-overlay"],
+[class*="paywall-modal"],
+[class*="paywall-banner"],
+[class*="meter-wall"],
+[class*="metered-wall"],
+[class*="registration-wall"],
+[class*="subscribe-wall"],
+[class*="premium-wall"],
+[class*="content-gate"],
+[class*="gate-overlay"],
+[class*="regwall"],
+[class*="reg-wall"],
+[id*="paywall"],
+[id*="regwall"],
+[id*="meter-wall"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   LOGIN / SIGNUP NAGS
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="login-wall"],
+[class*="login-modal"][class*="prompt"],
+[class*="signin-prompt"],
+[class*="sign-in-wall"],
+[class*="auth-wall"],
+[class*="upsell-banner"],
+[class*="upsell-modal"],
+[class*="upsell-popup"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   NOTIFICATION / PUSH PROMPTS
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="push-notification"],
+[class*="push-prompt"],
+[class*="push-subscribe"],
+[class*="web-push"],
+[class*="webpush"],
+[class*="notification-prompt"],
+[class*="notification-popup"],
+[class*="notification-bar"],
+[class*="browser-notification"],
+[class*="bell-notification"],
+[id*="push-notification"],
+[id*="web-push"],
+[id*="webpush"],
+[class*="onesignal-slidedown"],
+[id*="onesignal"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   SURVEYS / FEEDBACK / NPS
+   ══════════════════════════════════════════════════════════════════════════════ */
+[class*="feedback-widget"],
+[class*="feedback-popup"],
+[class*="feedback-modal"],
+[class*="survey-popup"],
+[class*="survey-modal"],
+[class*="survey-widget"],
+[class*="nps-survey"],
+[class*="nps-widget"],
+[class*="nps-modal"],
+[class*="qualaroo"],
+[id*="qualaroo"],
+[class*="hotjar-"],
+[id*="hotjar-"],
+[class*="usabilla"],
+[id*="usabilla"],
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   SITE-SPECIFIC: Popular Sites
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* Reddit */
+shreddit-experience-tree,
+[bundlename="reddit_ads"],
+
+/* Medium */
+.meteredContent + div[class],
+
+/* Forbes */
+.link-embed.color-body-border.color-body.embed-base,
+
+/* Bloomberg */
+.dvz-recirculator,
+.postr-recirc,
+
+/* CNN */
+.RelatedArticle__component,
+.related-content--article,
+
+/* BBC */
+aside.ssrcss-1kczfdm-AsideWrapper,
+
+/* Ars Technica */
+#promoted-comments,
+.story-sidebar-part,
+
+/* The Verge / Vox Media */
+.c-related-list,
+.c-toaster,
+
+/* BuzzFeed */
+.recirclist_recircList__39Njb,
+.reactions_section__1tQc6,
+
+/* CNET */
+.c-quizbanner,
+
+/* TechCrunch */
+.wp-block-techcrunch-most-popular-posts,
+
+/* HowToGeek */
+.nextup,
+.readmore_table,
+.sidebar-glossary,
+
+/* Wired */
+.callout--has-top-border,
+
+/* Washington Post */
+.hide-for-print,
+
+/* NYT */
+.css-1r939ki,
+
+/* PCGamesN / TechRadar */
+.hawk-deal-widget-container,
+.hawk-main-editorial-container,
+
+/* 9to5Google/Mac */
+.show-promo.visitor-promo,
+
+/* Bleeping Computer */
+.cz-related-article-wrapp,
+#pop_stories,
+
+/* Tom's Hardware / Tom's Guide */
+.hawk-main-editorial-container,
+
+/* GameRant / CBR / Collider / ScreenRant */
+.next-single,
+.sentinel-article-nextArticle,
+.w-article-related,
+.related-single,
+
+/* Android Police */
+.display-card,
+.article-widget-feed,
+
+/* PAYMENT / BNPL BUTTONS */
+.dynamic-checkout__buttons,
+.shopify-payment-button,
+shopify-payment-terms,
+.additional-checkout-buttons,
+.afterpay__wrapper {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   BODY SCROLL LOCK FIX — when we hide modals, restore scrolling
+   ══════════════════════════════════════════════════════════════════════════════ */
+html, body {
+  overflow: auto !important;
+  position: static !important;
+}

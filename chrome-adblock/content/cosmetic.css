@@ -1,0 +1,103 @@
+/* ClawBlock - Cosmetic Ad Hiding */
+
+/* Google Ads */
+.adsbygoogle,
+ins.adsbygoogle,
+#google_ads_iframe_0,
+[id^="google_ads_"],
+[id^="div-gpt-ad"],
+[class*="google-ad"],
+[data-ad-slot],
+[data-ad-client],
+.GoogleActiveViewElement,
+
+/* Generic ad containers */
+[class*="ad-banner"],
+[class*="ad-container"],
+[class*="ad-wrapper"],
+[class*="ad-slot"],
+[class*="ad-unit"],
+[class*="ad-block"],
+[class*="ad-placeholder"],
+[class*="ad-leaderboard"],
+[class*="ad-sidebar"],
+[class*="ad-footer"],
+[class*="ad-header"],
+[id*="ad-banner"],
+[id*="ad-container"],
+[id*="ad-wrapper"],
+[id*="ad-slot"],
+[id*="ad-unit"],
+div[class*="sponsored-content"],
+div[class*="sponsored-post"],
+[data-ad],
+[data-ads],
+[data-adunit],
+
+/* Taboola / Outbrain / native ad widgets */
+.taboola-widget,
+#taboola-below-article,
+[id^="taboola-"],
+[class*="taboola"],
+.OUTBRAIN,
+[data-widget-id*="outbrain"],
+[class*="outbrain"],
+div[id^="rcjsload"],
+[class*="revcontent"],
+[id*="mgid"],
+
+/* Common overlay/popup ads */
+[class*="popup-ad"],
+[class*="interstitial-ad"],
+[class*="overlay-ad"],
+[id*="popup-ad"],
+
+/* Sticky/floating ads */
+[class*="sticky-ad"],
+[class*="floating-ad"],
+[class*="adhesion-ad"],
+[class*="fixed-ad"],
+
+/* Newsletter/subscribe popups (aggressive) */
+[class*="newsletter-popup"],
+[class*="subscribe-overlay"],
+
+/* Cookie consent banners (optional — aggressive mode) */
+/* Uncomment below if you want to auto-hide cookie banners */
+/* [class*="cookie-consent"], [class*="cookie-banner"], [id*="cookie-notice"] */
+
+/* YouTube ads (pre-roll overlay) */
+.video-ads,
+.ytp-ad-module,
+.ytp-ad-overlay-container,
+.ytp-ad-text-overlay,
+.ytd-promoted-sparkles-web-renderer,
+ytd-display-ad-renderer,
+ytd-promoted-sparkles-text-search-renderer,
+ytd-compact-promoted-video-renderer,
+#masthead-ad,
+ytd-banner-promo-renderer,
+ytd-statement-banner-renderer,
+ytd-in-feed-ad-layout-renderer,
+tp-yt-paper-dialog.ytd-popup-container > .ytd-enforcement-message-view-model,
+
+/* Amazon ads */
+[class*="a-ad"],
+.AdHolder,
+[data-cel-widget*="ad_"],
+
+/* Social media ad labels */
+[data-testid="placementTracking"],
+
+/* Generic "Sponsored" labels (broad) */
+[aria-label="Sponsored"],
+[data-sponsored] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
